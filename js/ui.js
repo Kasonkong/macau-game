@@ -5,9 +5,9 @@
    character select, settings, pause and stats.
    ===================================================================== */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const CAT_LABEL = { main: '主線任務', side: '支線任務', race: '競速', job: '打工' };
+const CAT_LABEL = { main: '主線任務', side: '支線任務', race: '競速', job: '打工', event: '街頭事件' };
 const CAT_ICON = { main: '主', side: '支', race: '賽' };
-const CAT_COL = { main: 'var(--main)', side: 'var(--side)', race: 'var(--race)', job: 'var(--job)' };
+const CAT_COL = { main: 'var(--main)', side: 'var(--side)', race: 'var(--race)', job: 'var(--job)', event: '#B79CE6' };
 const MK_RANK = { race: 0, side: 1, main: 2 }; let _mks = null; const MKS = () => _mks || (_mks = MS.markers.slice().sort((a, b) => MK_RANK[a.m.cat] - MK_RANK[b.m.cat]));
 const keyHint = (k, t) => save.ctl === 'touch' ? '按「' + t + '」' : '按 <kbd>' + k + '</kbd>';
 
@@ -156,7 +156,7 @@ const UI = {
       '<span>顯示 FPS</span>' + seg('s-fps', [['1', '開'], ['0', '關']], save.showFps ? '1' : '0') +
       (GAME.started ? '<span>時間</span><div class="row">' + [[8, '早上'], [13, '中午'], [18, '日落'], [21, '夜晚']].map(([h, t]) => '<button class="btn sm" type="button" data-h="' + h + '">' + t + ' ' + h + ':00</button>').join('') + '</div>' +
         '<span>天氣</span>' + seg('s-w', [['晴', '晴'], ['多雲', '多雲'], ['雨', '落雨']], ENV.weather) : '') +
-      '</div><p class="note" id="s-note"></p><div class="row"><button class="btn primary" type="button" data-close>完成</button><button class="btn sm" id="s-reset" type="button">清除存檔</button></div>', 'set');
+      '</div><p class="note" id="s-note"></p><div class="row"><button class="btn primary" type="button" data-close>完成</button><button class="btn sm" id="s-exp" type="button">匯出存檔</button><button class="btn sm" id="s-imp" type="button">匯入存檔</button><button class="btn sm" id="s-reset" type="button">清除存檔</button></div>', 'set');
     const wire = (id, fn) => el.querySelector('#' + id) && el.querySelectorAll('#' + id + ' button').forEach(b => b.addEventListener('click', () => { el.querySelectorAll('#' + id + ' button').forEach(o => o.setAttribute('aria-pressed', o === b)); fn(b.dataset.v); }));
     wire('s-ctl', v => { save.ctl = v; persist(); applyControls(); });
     wire('s-ml', v => { save.mouseLook = v; persist(); });
@@ -168,6 +168,7 @@ const UI = {
     wire('s-ar', v => { save.autoRes = v === '1'; persist(); if (!save.autoRes && typeof EX !== 'undefined' && renderer) { EX.pr = EX.prBase; renderer.setPixelRatio(EX.pr); renderer.setSize(innerWidth, innerHeight, false); } });
     wire('s-w', v => { ENV.weather = v; ENV.nextWeather = 400; });
     el.querySelectorAll('[data-h]').forEach(b => b.addEventListener('click', () => { GAME.time = +b.dataset.h * 60; this.toast('時間調整到 ' + b.dataset.h + ':00', ''); }));
+    el.querySelector('#s-exp').addEventListener('click', () => saveExportDialog()); el.querySelector('#s-imp').addEventListener('click', () => saveImportDialog());
     let armed = false; el.querySelector('#s-reset').addEventListener('click', e => { if (!armed) { armed = true; e.target.textContent = '再按一次確認清除'; return; } try { localStorage.removeItem(SAVE_KEY); } catch (er) {} location.reload(); });
   },
   help() {
@@ -271,6 +272,7 @@ const UI = {
     if (player.car && (player.car.dmg || 0) >= 30) for (const r of repairShops()) dot(r.x, r.z, '#8A5A2B', 8, '修', player.car.dmg >= 50);
     for (const l of LMS()) if (!save.lms.includes(l.id)) dot(l.x, l.z, '#F2C14E', 6);
     if (!MS.cur && !MS.job) for (const mk of MKS()) if (missionAvailable(mk.m)) dot(mk.p.x, mk.p.z, MK_COLORS[mk.m.cat], 11, CAT_ICON[mk.m.cat], mk.m.cat === 'main');
+    if (EV.cur && !MS.cur && !MS.job) dot(EV.cur.x, EV.cur.z, '#8E6CC9', 10, '?', true);
     if (MS.navTarget) dot(MS.navTarget.x, MS.navTarget.z, '#2F7CF6', 9, '', true);
     c.save(); c.translate(R, R); c.rotate(rot + Math.PI - player.th); c.beginPath(); c.moveTo(0, -13); c.lineTo(9, 10); c.lineTo(0, 5); c.lineTo(-9, 10); c.closePath(); c.fillStyle = '#FF5A4E'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.stroke(); c.restore();
     const nX = R + (R - 15) * Math.sin(rot), nZ = R - (R - 15) * Math.cos(rot);

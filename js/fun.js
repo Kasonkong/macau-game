@@ -97,6 +97,7 @@ FUN.update = function (dt, frozen) {
   updateFireworks(dt);
   if (!GAME.started || frozen) return;
   FUN.t -= dt; if (FUN.t <= 0) { FUN.t = 1; dailyTick(); }
+  evTick(dt);
   FUN.meowT -= dt; if (FUN.meowT <= 0) { FUN.meowT = 2; for (const c of FUN.cats) { const d = Math.hypot(c.x - player.x, c.z - player.z); if (d < 9 && Math.random() < .5) { AMB.meow(clamp(1 - d / 10, .2, 1)); break; } } }
 };
 Object.assign(AMB, {
@@ -106,3 +107,66 @@ Object.assign(AMB, {
   boom(v) { const ac = AUDIO.ac; if (!ac) return; const t = ac.currentTime; const s = ac.createBufferSource(); s.buffer = AUDIO.noise; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(600, t); f.frequency.exponentialRampToValueAtTime(80, t + 1.2);
     const g = ac.createGain(); g.gain.setValueAtTime(.4 * v, t); g.gain.exponentialRampToValueAtTime(.001, t + 1.4); s.connect(f).connect(g).connect(AUDIO.master); s.start(t, Math.random() * .4); s.stop(t + 1.5); }
 });
+
+/* ---------- v2.7: bus driver job ---------- */
+function busRoute(j) { // chain of 5 real stops, each 250–900 m from the last, starting near the player
+  const used = new Set(); const names = new Set(); let cx = player.x, cz = player.z; const stops = [];
+  for (let k = 0; k < 5; k++) { let best = null, bs = 1e18; W.stops.forEach((s, i) => { if (used.has(i)) return; const nm = S(s[4]); if (!nm || names.has(nm)) return; const d = Math.hypot(s[0] - cx, s[1] - cz); if (k === 0 ? d > 600 : (d < 250 || d > 900)) return; const sc = k === 0 ? d : Math.abs(d - 480) + Math.random() * 200; if (sc < bs) { bs = sc; best = i; } });
+    if (best == null) break; used.add(best); const s = W.stops[best]; names.add(S(s[4])); const r = snapRoad({ x: s[0], z: s[1] }); stops.push({ x: r.x, z: r.z, y: r.y, label: S(s[4]) }); cx = s[0]; cz = s[1]; }
+  if (stops.length < 3) return false; j.stops = stops; j.k = 0; j.stage = 'bus'; j.to = stops[0]; j.hold = 0; j.onboard = 0; j.runPay = 0; showBeacon(MS.dest, j.to); MS.routeT = 0; return true; }
+function busJobTick(j, dt, spd) { const t = j.to; const d = Math.hypot(t.x - player.x, t.z - player.z); const inBus = player.mode === 'car' && player.car.type === 'bus';
+  UI.objective(j.def.title + ' · 第 ' + (j.n + 1) + ' 轉', inBus ? '下一站：' + t.label + '（第 ' + (j.k + 1) + ' / ' + j.stops.length + ' 站）' : '上返架巴士', Math.round(d) + ' m · 車上 ' + j.onboard + ' 人 · 今轉車費 MOP ' + j.runPay);
+  if (!inBus) { j.hold = 0; return; }
+  if (d < 12 && spd < 1.5) { j.hold += dt; UI.objective(j.def.title + ' · ' + t.label, '上落客中…', '停定等乘客');
+    if (j.hold > 2.4) { j.hold = 0; const last = j.k === j.stops.length - 1; const off = last ? j.onboard : Math.min(j.onboard, (Math.random() * (j.onboard + 1)) | 0); const on = last ? 0 : 2 + ((Math.random() * 7) | 0); j.onboard += on - off; const fare = on * BUS_FARE; j.runPay += fare; if (fare) addMoney(fare); AUDIO.sfx('door');
+      UI.toast(t.label, (off ? off + ' 人落車' : '') + (off && on ? ' · ' : '') + (on ? on + ' 人上車 · 車費 MOP ' + fare : ''), 2.6); j.k++;
+      if (j.k >= j.stops.length) { const bonus = 60; addMoney(bonus); j.n++; j.earned += j.runPay + bonus; save.stats.jobRuns = (save.stats.jobRuns || 0) + 1; MS.dest.visible = false; AUDIO.sfx('done'); UI.toast('完成第 ' + j.n + ' 轉', '車費 MOP ' + j.runPay + ' + 準點獎勵 MOP ' + bonus, 4);
+        if (j.n === 5 && !save.jobs.bus) { save.jobs.bus = true; addMoney(300); persist(); setTimeout(() => UI.big('打工完成', '巴士司機 · 獎金 MOP 300'), 1200); }
+        j.stage = 'wait'; setTimeout(() => { if (MS.job === j) nextJobRun(); }, 1800); }
+      else { j.to = j.stops[j.k]; showBeacon(MS.dest, j.to); MS.routeT = 0; } } } else j.hold = 0; }
+
+/* ---------- v2.7: random street events ---------- */
+const EV = { cur: null, t: 75, grp: null, npc: null };
+const EV_TYPES = [
+  { id: 'lost', who: '遊客', title: '遊客問路', reward: 180, blurb: p => '一位遊客搵唔到路，想去' + p.lm.zh + '，車佢一程。', ok: p => !!p.lm,
+    steps: p => [{ k: 'need', veh: 'car', text: '搵架車' }, { k: 'pass', from: () => p.at, to: () => ({ x: p.lm.x, z: p.lm.z, label: p.lm.zh }), who: '遊客', text: '載遊客去' + p.lm.zh }] },
+  { id: 'wallet', who: '街坊', title: '跌咗銀包', reward: 160, blurb: () => '街坊話頭先喺附近條街跌咗個銀包，幫佢搵返。', ok: p => !!p.item,
+    steps: p => [{ k: 'timer', s: 150 }, { k: 'go', to: () => p.item, r: 6, foot: true, text: '喺附近搵返個銀包（綠色光柱）' }, { k: 'go', to: () => p.at, r: 7, foot: true, text: '交返銀包俾街坊' }, { k: 'say', who: '街坊', text: '搵到喇！真係唔該晒你呀！' }] },
+  { id: 'clinic', who: '街坊', title: '送街坊睇醫生', reward: 220, blurb: p => '有街坊唔舒服，要盡快去' + p.clinic.label + '。', ok: p => !!p.clinic,
+    steps: p => [{ k: 'need', veh: 'car', text: '搵架車' }, { k: 'timer', s: 170 }, { k: 'pass', from: () => p.at, to: () => p.clinic, who: '街坊', text: '送街坊去' + p.clinic.label }] },
+  { id: 'rider', who: '外賣仔', title: '外賣仔壞車', reward: 170, blurb: p => '外賣仔架電單車壞咗，份外賣要送去' + p.plate.label + '，幫佢送埋。', ok: p => !!p.plate,
+    steps: p => [{ k: 'need', veh: 'any', text: '搵架車或電單車' }, { k: 'timer', s: 140 }, { k: 'go', to: () => p.plate, r: 16, text: '送外賣去' + p.plate.label }] }
+];
+function evSpawn() { for (let t = 0; t < 20; t++) { const a = Math.random() * 6.283, d = 90 + Math.random() * 170; const r = roadPos(player.x + Math.cos(a) * d, player.z + Math.sin(a) * d, { noBridge: true }); if (!r || !isLand(r.x, r.z) || ROADS[r.ri].cls === 0) continue;
+    const nx = r.dz, nz = -r.dx; const x = r.x + nx * (r.hw + 1.6), z = r.z + nz * (r.hw + 1.6); if (onRoad(x, z) || collide(x, z, .5, groundAt(x, z), 1.8).hit) continue;
+    const at = { x, z, label: streetAt(x, z) || '街邊' }; const p = { at };
+    const lms = LMS().filter(l => !l.id.startsWith('b-') && isLand(l.x, l.z)).map(l => ({ l, d: Math.hypot(l.x - x, l.z - z) })).filter(o => o.d > 500 && o.d < 2500); if (lms.length) p.lm = lms[(Math.random() * lms.length) | 0].l;
+    const ir = roadPos(x + (Math.random() - .5) * 260, z + (Math.random() - .5) * 260, { noBridge: true, minCls: 2 }); if (ir && Math.hypot(ir.x - x, ir.z - z) > 50) p.item = { x: ir.x, z: ir.z, label: '銀包' };
+    const cl = SHOPS.filter(s => /clinic|hospital|doctors/.test(s.cat)).map(s => ({ s, d: Math.hypot(s.x - x, s.z - z) })).filter(o => o.d > 300 && o.d < 2500).sort((a, b) => a.d - b.d)[0]; if (cl) p.clinic = { x: cl.s.x, z: cl.s.z, label: cl.s.name };
+    const pls = W.plates.filter(q => { const dd = Math.hypot(q[0] - x, q[1] - z); return dd > 300 && dd < 1200; }); if (pls.length) { const q = pls[(Math.random() * pls.length) | 0]; p.plate = { x: q[0], z: q[1], label: S(q[5]) }; }
+    const types = EV_TYPES.filter(e => e.ok(p)); if (!types.length) continue; const ty = types[(Math.random() * types.length) | 0];
+    if (!EV.grp) { const g = new THREE.Group(); g.add(new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 2.8, 24, 1, true).translate(0, 1.4, 0), new THREE.MeshBasicMaterial({ color: 0x8E6CC9, transparent: true, opacity: .3, side: THREE.DoubleSide, depthWrite: false })));
+      const c = document.createElement('canvas'); c.width = c.height = 128; const q = c.getContext('2d'); q.fillStyle = '#8E6CC9'; q.beginPath(); q.arc(64, 64, 58, 0, 7); q.fill(); q.strokeStyle = '#fff'; q.lineWidth = 7; q.stroke(); q.fillStyle = '#fff'; q.font = '700 84px ' + SIGN_FONT; q.textAlign = 'center'; q.textBaseline = 'middle'; q.fillText('?', 64, 70);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: true })); sp.scale.set(1.6, 1.6, 1); sp.position.y = 4.2; g.add(sp); world.add(g); EV.grp = g; }
+    const y = surfaceAt(x, z, 99); EV.grp.position.set(x, y, z); EV.grp.visible = true;
+    const def = CHARS[(Math.random() * CHARS.length) | 0]; EV.npc = makeCharacter(Object.assign({}, def, { style: ty.id === 'rider' ? 'cap' : ['short', 'long', 'bun'][(Math.random() * 3) | 0] }), ty.id === 'rider' ? '#F2C14E' : SHIRTS[(Math.random() * SHIRTS.length) | 0]); EV.npc.group.position.set(x + .9, y - .02, z); world.add(EV.npc.group);
+    EV.cur = { x, z, y, ty, p, life: 240 }; return true; } return false; }
+function evClear() { if (EV.grp) EV.grp.visible = false; if (EV.npc) { world.remove(EV.npc.group); EV.npc = null; } EV.cur = null; }
+function nearEvent() { const e = EV.cur; if (!e || MS.cur || MS.job) return null; return Math.hypot(e.x - player.x, e.z - player.z) < (player.mode === 'car' ? 9 : 5.5) ? e : null; }
+function eventCard(e) { const m = { id: 'ev', cat: 'event', title: e.ty.title, giver: e.ty.who, reward: e.ty.reward, blurb: e.ty.blurb(e.p), steps: e.ty.steps(e.p) };
+  const el = UI.openDlg('<span class="eb" style="color:#B79CE6">街頭事件 · ' + e.ty.who + '</span><h2>' + esc(m.title) + '</h2><p>' + esc(m.blurb) + '</p><div class="row"><span class="eb" style="color:var(--accent)">報酬 MOP ' + m.reward + '</span></div><div class="row"><button class="btn primary" id="ev-go" type="button">幫手</button><button class="btn" type="button" data-close>唔得閒</button></div>', 'card');
+  el.querySelector('#ev-go').addEventListener('click', () => { UI.closeDlg(); evClear(); EV.t = 120 + Math.random() * 90; startMission(m); }); }
+function eventDone(m) { addMoney(m.reward); save.stats.events = (save.stats.events || 0) + 1; persist(); cleanupMission(); UI.big('多謝幫手', m.title + ' · MOP +' + m.reward); AUDIO.sfx('done'); }
+function evTick(dt) { const e = EV.cur;
+  if (e) { e.life -= dt; const d = Math.hypot(e.x - player.x, e.z - player.z); EV.grp.children[1].position.y = 4.2 + Math.sin(EX.time.value * 2.2) * .25; EV.grp.children[1].visible = Math.hypot(e.x - camera.position.x, e.z - camera.position.z) > 8;
+    if (EV.npc) { EV.npc.group.rotation.y = Math.atan2(player.x - e.x, player.z - e.z); EV.npc.armR.rotation.x = d < 14 ? -2.7 + Math.sin(EX.time.value * 7) * .35 : 0; }
+    if (e.life <= 0 || d > 480 || MS.job) { evClear(); EV.t = 60 + Math.random() * 60; } return; }
+  if (MS.cur || MS.job) return; EV.t -= dt; if (EV.t <= 0) { if (evSpawn()) { AUDIO.sfx('ok'); UI.toast('附近有人要幫手', '小地圖上嘅紫色「?」。', 3.5); } EV.t = 30; } }
+
+/* ---------- v2.7: save export / import ---------- */
+function saveExportDialog() { save.time = GAME.time; persist(); const code = btoa(unescape(encodeURIComponent(JSON.stringify(save))));
+  const el = UI.openDlg('<span class="eb" style="color:var(--accent)">存檔</span><h2>匯出存檔</h2><p>將下面成段代碼複製，喺另一部機打開遊戲，去「設定 → 匯入存檔」貼上。</p><textarea id="sv-out" readonly style="width:100%;height:120px;font:12px var(--f-mono);background:rgb(0 0 0 / .35);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;user-select:text;-webkit-user-select:text">' + code + '</textarea><div class="row"><button class="btn primary" id="sv-copy" type="button">複製</button><button class="btn" type="button" data-close>關閉</button></div>', 'save');
+  el.querySelector('#sv-copy').addEventListener('click', e => { const ta = el.querySelector('#sv-out'); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (er) {} if (navigator.clipboard) navigator.clipboard.writeText(code).then(() => { e.target.textContent = '已複製'; }, () => { e.target.textContent = ok ? '已複製' : '請手動長按複製'; }); else e.target.textContent = ok ? '已複製' : '請手動長按複製'; }); }
+function saveImportDialog() {
+  const el = UI.openDlg('<span class="eb" style="color:var(--accent)">存檔</span><h2>匯入存檔</h2><p>貼上喺另一部機匯出嘅代碼。匯入會<b>取代</b>呢部機而家嘅進度。</p><textarea id="sv-in" placeholder="貼上存檔代碼" style="width:100%;height:120px;font:12px var(--f-mono);background:rgb(0 0 0 / .35);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;user-select:text;-webkit-user-select:text"></textarea><p class="note" id="sv-msg"></p><div class="row"><button class="btn primary" id="sv-do" type="button">匯入並重新載入</button><button class="btn" type="button" data-close>取消</button></div>', 'save');
+  el.querySelector('#sv-do').addEventListener('click', () => { const msg = el.querySelector('#sv-msg'); try { const o = JSON.parse(decodeURIComponent(escape(atob(el.querySelector('#sv-in').value.trim())))); if (!o || typeof o !== 'object' || typeof o.money !== 'number' || !o.done || !Array.isArray(o.tarts)) throw 0; localStorage.setItem(SAVE_KEY, JSON.stringify(o)); location.reload(); } catch (e) { msg.textContent = '代碼唔啱或者唔完整，請成段再複製一次。'; msg.style.color = 'var(--warn)'; } }); }

@@ -18,7 +18,7 @@ async function boot() {
     W = await loadJSON('macau-world.json', .42, .52, '下載商舖同街道');
     Q = D.q; BASE = D.base; G = D.grid; GW = G.w; GH = G.h; HG = new Float32Array(GW * GH);
     { const raw = atob(G.data); for (let i = 0; i < GW * GH; i++) { const v = raw.charCodeAt(2 * i) | (raw.charCodeAt(2 * i + 1) << 8); HG[i] = v === 65535 ? -1 : v / 10; } }
-    const steps = [['地形同海岸線', buildLand], ['道路', buildRoads], ['行人路、斑馬線同路緣', buildStreets], ['立面材質', makeFacadeMat], ['建築物同舖面', buildBuildings], ['重點地標', buildLandmarks], ['樹木', buildTrees], ['碰撞同路網', buildIndices], ['葡式碎石廣場', buildPlazas],
+    const steps = [['地形同海岸線', buildLand], ['道路', buildRoads], ['行人路、斑馬線同路緣', buildStreets], ['立面材質', makeFacadeMat], ['建築物同舖面', buildBuildings], ['重點地標', buildLandmarks], ['廟宇屋頂同地標細節', buildCityDetail], ['樹木', buildTrees], ['碰撞同路網', buildIndices], ['葡式碎石廣場', buildPlazas],
       ['街道同堂區', buildPlaces], ['地圖', buildMapCanvas], ['真實商舖', buildShops], ['招牌同大廈名牌', buildSigns], ['街道名牌', addStreetSigns], ['交通燈', buildLights], ['巴士站', buildStops], ['路燈', buildLamps], ['輕軌', buildLRT], ['葡撻', buildTarts],
       ['天氣', buildRain], ['車流', buildTraffic], ['行人', buildPeds], ['天空同路燈光暈', EX.build], ['街景細節', LIFE.build], ['地標燈光同任務角色', LIFE.buildMore], ['街貓同煙花', FUN.build], ['角色', buildPlayer], ['任務', buildMarkers]];
     for (let i = 0; i < steps.length; i++) { progress('建造' + steps[i][0], .52 + .46 * i / steps.length); await tick0(); await steps[i][1](); }
@@ -85,6 +85,7 @@ function pressKey(k) {
 function interact() {
   if (UI.sayOpen) { UI.sayNext(); return; }
   if (MS.nearStart) { UI.missionCard(MS.nearStart); return; }
+  { const ev = nearEvent(); if (ev) { eventCard(ev); return; } }
   if (player.mode === 'car') { const rs = nearRepair(); if (rs && Math.hypot(player.car.vx, player.car.vz) < 3) repairDialog(rs); return; }
   const st = nearStation(); if (st) { UI.lrt(st); return; }
   const bs = nearStop(); if (bs != null) { busDialog(bs); return; }
@@ -213,7 +214,7 @@ function followSun(t) { sun.position.copy(t).addScaledVector(SUN_DIR, 400); sun.
 let promptT = 0, lastLbl = '';
 function updatePrompt(dt) { promptT -= dt; if (promptT > 0) return; promptT = .15; const parts = []; const foot = player.mode === 'foot';
   if (!UI.sayOpen) {
-    if (MS.nearStart) parts.push(keyHint('E', '互動') + ' 接任務：' + esc(MS.nearStart.title));
+    if (MS.nearStart) parts.push(keyHint('E', '互動') + ' 接任務：' + esc(MS.nearStart.title)); else if (nearEvent()) parts.push(keyHint('E', '互動') + ' 傾偈：' + esc(nearEvent().ty.title));
     if (foot) { const pc = nearParked(); if (pc) parts.push(keyHint('F', '上車') + (pc.type === 'scooter' ? ' 揸電單車' : pc.type === 'taxi' ? ' 揸的士' : ' 上車'));
       if (!MS.nearStart) { const st = nearStation(); if (st) parts.push(keyHint('E', '互動') + ' 搭輕軌 · ' + esc(st.name)); else if (nearStop() != null) parts.push(keyHint('E', '互動') + ' 搭巴士 · ' + esc(S(W.stops[nearStop()][4]))); else { const sh = nearestShop(player.x, player.z, 6.5); if (sh) parts.push(keyHint('E', '互動') + ' 入去 ' + esc(sh.name) + (shopOpen(sh, GAME.time) ? '' : '（已收舖）')); } } }
     else { const rs = nearRepair(); if (rs && Math.hypot(player.car.vx, player.car.vz) < 3) parts.push(keyHint('E', '互動') + ' 維修 · ' + esc(rs.name)); else if (Math.hypot(player.car.vx, player.car.vz) < 1.5 && !parts.length) parts.push(keyHint('F', '落車') + ' 落車'); }

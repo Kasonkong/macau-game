@@ -90,7 +90,8 @@ const JOBS = [
   { id: 'taxi', title: '的士司機', veh: 'taxi', color: '#17191B', blurb: '按現行收費計：首 1.6 公里 MOP 21，之後每 220 米 MOP 2。' },
   { id: 'food', title: '外賣速遞', veh: 'scooter', color: '#F2C14E', blurb: '由真實食肆取餐，送去真實住宅大廈。' },
   { id: 'cargo', title: '送貨', veh: 'van', color: '#E9E6DF', blurb: '由超市同便利店之間送貨。' },
-  { id: 'tour', title: '導遊', veh: 'sedan', color: '#2D4F8C', blurb: '接旅客去地標景點。' }
+  { id: 'tour', title: '導遊', veh: 'sedan', color: '#2D4F8C', blurb: '接旅客去地標景點。' },
+  { id: 'bus', title: '巴士司機', veh: 'bus', color: '#EEF1F3', blurb: '揸巴士行一條有 5 個真實巴士站嘅路線，每個站停低上落客。' }
 ];
 const LMS = () => W && D.lm.map(a => ({ id: a[0], zh: a[1], pt: a[2], x: a[5], z: a[6], y: a[7], stat: a[8] }));
 
@@ -136,7 +137,7 @@ function startMission(m) {
 function failMission(why) { const m = MS.cur; cleanupMission(); UI.toast('任務失敗', why + '。走返去標記可以再試。', 5); AUDIO.sfx('fail'); }
 function cleanupMission() { clearRacers(); if (MS.lead) { hideInst(MS.lead); MS.lead.alive = false; MS.lead.reserved = false; MS.lead = null; } if (MS.npc) { world.remove(MS.npc.group); MS.npc = null; } MS.cur = null; MS.timer = null; MS.cps = null; MS.route = null; MS.cargo = null;
   MS.ring.visible = false; MS.dest.visible = false; MS.pick.visible = false; UI.objective(null); UI.timer(null); UI.sayClose(); }
-function completeMission() { const m = MS.cur; save.stats.missions = (save.stats.missions || 0) + 1; const first = !save.done[m.id]; save.done[m.id] = true; const pay = first ? m.reward : Math.round(m.reward * .3); addMoney(pay); persist(); cleanupMission();
+function completeMission() { const m = MS.cur; save.stats.missions = (save.stats.missions || 0) + 1; if (m.cat === 'event') { eventDone(m); return; } const first = !save.done[m.id]; save.done[m.id] = true; const pay = first ? m.reward : Math.round(m.reward * .3); addMoney(pay); persist(); cleanupMission();
   UI.big(m.cat === 'main' ? '任務完成' : m.cat === 'race' ? '完成比賽' : '支線完成', m.title + ' · MOP +' + pay); AUDIO.sfx('done');
   if (m.id === 'm10') setTimeout(() => UI.toast('主線完成', '多謝遊玩！繼續探索、打工、收集葡撻，提升完成度。', 8), 3500); }
 function nextStep() { const m = MS.cur; if (!m) return; MS.step++; MS.data = {}; MS.dest.visible = false; MS.pick.visible = false; MS.ring.visible = false; MS.route = null;
@@ -215,6 +216,7 @@ function nextJobRun() { const j = MS.job; const id = j.def.id; const px = player
   if (id === 'tour') { const st = LRT.stations.concat(SHOPS.filter(s => s.cat === 't:hotel').map(s => ({ name: s.name, ex: s.x, ez: s.z }))).map(s => ({ s, d: Math.hypot(s.ex - px, s.ez - pz) })).filter(o => o.d < 1200).sort((a, b) => a.d - b.d);
     const s0 = st.length ? st[(Math.random() * Math.min(6, st.length)) | 0].s : null; from = s0 && Object.assign({ label: s0.name }, snapRoad({ x: s0.ex, z: s0.ez }));
     const lm = LMS().filter(l => !l.id.startsWith('b-') && isLand(l.x, l.z) && Math.hypot(l.x - px, l.z - pz) > 700 && Math.hypot(l.x - px, l.z - pz) < 4000); const o = lm[(Math.random() * lm.length) | 0]; to = o && Object.assign({ label: o.zh }, snapRoad(o)); }
+  if (id === 'bus') { if (!busRoute(j)) { UI.toast('附近冇巴士路線', '揸去第二區再試。'); endJob(true); } return; }
   if (!from || !to) { UI.toast('附近暫時冇生意', '揸去第二區再試。'); endJob(true); return; }
   j.from = from; j.to = to; j.stage = 'pick'; j.t0 = GAME.clock; showBeacon(MS.pick, from); MS.routeT = 0; if (id !== 'cargo' && id !== 'food') spawnNPC(from); }
 function jobPay(j) { const path = astar(nearestNode(j.from.x, j.from.z), nearestNode(j.to.x, j.to.z)); const L = path ? routeLen(path) : Math.hypot(j.to.x - j.from.x, j.to.z - j.from.z) * 1.3;
@@ -279,7 +281,8 @@ function updateMissions(dt) {
   // jobs
   const j = MS.job;
   if (j && !MS.cur) { const vehOk = player.mode === 'car' && (j.def.veh === 'scooter' ? player.car.type === 'scooter' : player.car.type !== 'scooter' || j.def.id === 'food');
-    if (j.stage === 'pick') { const t = j.from; const d = Math.hypot(t.x - px, t.z - pz); UI.objective(j.def.title + ' · 第 ' + (j.n + 1) + ' 單', (j.def.id === 'food' ? '去 ' + t.label + ' 取餐' : j.def.id === 'cargo' ? '去 ' + t.label + ' 上貨' : '去 ' + t.label + ' 接客'), Math.round(d) + ' m' + (vehOk ? '' : '（要' + (j.def.veh === 'scooter' ? '揸電單車' : '揸車') + '）') + ' · 已賺 MOP ' + j.earned);
+    if (j.def.id === 'bus') busJobTick(j, dt, spd);
+    else if (j.stage === 'pick') { const t = j.from; const d = Math.hypot(t.x - px, t.z - pz); UI.objective(j.def.title + ' · 第 ' + (j.n + 1) + ' 單', (j.def.id === 'food' ? '去 ' + t.label + ' 取餐' : j.def.id === 'cargo' ? '去 ' + t.label + ' 上貨' : '去 ' + t.label + ' 接客'), Math.round(d) + ' m' + (vehOk ? '' : '（要' + (j.def.veh === 'scooter' ? '揸電單車' : '揸車') + '）') + ' · 已賺 MOP ' + j.earned);
       if (d < 10 && vehOk && spd < 4) { j.stage = 'drop'; MS.pick.visible = false; showBeacon(MS.dest, j.to); if (MS.npc) { world.remove(MS.npc.group); MS.npc = null; } const pr = jobPay(j); j.pay = pr.pay; j.L = pr.L; j.time = Math.round(pr.L / 9 + 30); MS.routeT = 0; AUDIO.sfx('ok');
         UI.toast(j.def.id === 'taxi' ? '乘客上車' : j.def.id === 'tour' ? '旅客上車' : '已取貨', '目的地：' + j.to.label + ' · 約 ' + (pr.L / 1000).toFixed(1) + ' 公里', 3.5); } }
     else if (j.stage === 'drop') { j.time -= dt; const t = j.to; const d = Math.hypot(t.x - px, t.z - pz);
@@ -291,7 +294,7 @@ function updateMissions(dt) {
   // navigation route
   let tgt = null;
   if (m) { const s = m.steps[MS.step]; if (s) { if (s.k === 'go' || s.k === 'collect') tgt = MS.data.target; else if (s.k === 'pass') tgt = MS.data.stage === 'pick' ? MS.data.from : MS.data.to; else if (s.k === 'race' && MS.cps) tgt = MS.cps[MS.data.i]; else if (s.k === 'photo' && MS.data.target) tgt = { x: MS.data.target.rx, z: MS.data.target.rz }; } }
-  else if (j) tgt = j.stage === 'pick' ? j.from : j.stage === 'drop' ? j.to : null;
+  else if (j) tgt = j.stage === 'pick' ? j.from : j.stage === 'drop' || j.stage === 'bus' ? j.to : null;
   if (!tgt && MS.wpt) tgt = MS.wpt;
   MS.navTarget = tgt;
   MS.routeT -= dt; if (tgt && MS.routeT <= 0) { MS.routeT = 2.5; MS.route = astar(nearestNode(px, pz), nearestNode(tgt.x, tgt.z)); } if (!tgt) MS.route = null;
