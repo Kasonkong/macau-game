@@ -21,58 +21,430 @@ body.cleanFrame section{border-radius:0}
 body.cleanFrame :is(header,footer,center){display:none}
 #reverse{color:#ffe194}
 @media(max-width:550px){footer{gap:3px;padding:5px 1px}footer button{font-size:clamp(11px,3.5vw,15px);padding:1px;white-space:nowrap}}
-#garage{position:absolute;z-index:3;inset:0;display:grid;grid-template-columns:64% 36%;text-align:left;color:#f5f8ff;font:600 1.2cqw/1.24 Arial,"Microsoft JhengHei",sans-serif}
-#garage button{font:inherit;color:inherit;letter-spacing:0;line-height:1.2;transition:background .12s;border-radius:.43cqw}
-#garage button:hover{background:#304560}
-#garage .maincar{display:flex;flex-direction:column;padding:3cqw 3.25cqw 2.45cqw;min-width:0;background:linear-gradient(0deg,#05101df5 3%,#05101d00 30%,#05101d00 63%,#05101dc2)}
-#garage .eyebrow{font:900 italic 1.18cqw Arial;letter-spacing:.19cqw;color:#ffcf35;display:flex;gap:.85cqw;align-items:center}
-#garage .eyebrow:before{content:'';display:inline-block;background:#ffcf35;width:2.6cqw;height:.4cqw;transform:skewX(-25deg)}
-#carName{font:italic 900 3.58cqw/1.11 Arial;letter-spacing:-.14cqw;margin:1.1cqw 0 .46cqw;white-space:nowrap}
-#carSpec{font-size:1.18cqw;color:#d6e1f1}
-#orbit{flex:1;cursor:grab;display:flex;align-items:flex-end;justify-content:center;color:#dce6f1b8;letter-spacing:.08cqw;font-size:1cqw}
-#orbit:active{cursor:grabbing}
-#driverRow{display:flex;align-items:center;gap:1.4cqw;margin:1.1cqw 0 1.4cqw;border-top:1px solid #ffffff42;padding-top:1.15cqw}
-#driver strong{display:block;font:bold 1.8cqw Arial;line-height:1.25}
-#driver small{font-size:1.15cqw;color:#adc1d8}
-#seats{display:flex;gap:.5cqw;margin-left:auto}
-#seats button{font:italic 900 1.5cqw Arial;padding:.72cqw .85cqw;background:#112135;position:relative;overflow:hidden}
-#seats button:after{content:'';position:absolute;bottom:0;left:0;width:100%;height:max(2px,.29cqw);background:linear-gradient(115deg,var(--paint) 61%,var(--accent) 62%)}
-#seats [aria-pressed=true]{background:#f7f9ff;color:#0c1727}
-#grid{display:grid;grid-template-rows:auto repeat(8,1fr) auto;gap:.5cqw;background:#080f1bef;padding:2.55cqw 2.25cqw 2cqw 2.1cqw;box-shadow:-12px 0 45px #0002}
-#grid h2{margin:0 0 .85cqw;font-size:1.8cqw}#grid h2 span{float:right;font:700 1.12cqw Arial;color:#a3b5c9;padding-top:.46cqw}
-#grid button{display:flex;align-items:center;gap:1.05cqw;text-align:left;background:#142134;border:1px solid transparent;padding:0 1.22cqw}
-#grid button:before{content:'';width:.42cqw;height:2.83cqw;transform:skewX(-11deg);background:var(--car)}
-#grid strong{display:block;font:italic 900 1.53cqw/1.14 Arial}
-#grid .type{color:#b4c6db;display:block;font-size:1.03cqw;margin-top:.19cqw}
-#grid button[aria-pressed=true]{background:#293342;border-color:#ffce37}
-#grid button[aria-pressed=true] strong,#grid button[aria-pressed=true] b{color:#ffce37}
-#grid b{margin-left:auto;color:#a5b5c8;font-size:1.1cqw;font-weight:500}
-#sources{font-size:.96cqw;color:#a4b2c3;margin-top:.73cqw}
-#sources a{color:#dde7fa}
-#garageActions{display:flex;gap:.76cqw}
-#garageActions button{border:none;background:#20324a;padding:1.08cqw 1.25cqw;font-weight:800}
-#garageActions #launch{font-size:1.59cqw;background:#ffcd2e;color:#0b1422;flex:1}
-#garageActions #launch:hover{background:#ffe684}
-#garageActions #aids[aria-pressed=true]{color:#69e2bb}
 #options{display:none}#pit{color:#ffcf35}
 #record{max-width:89%;text-align:center}#toGarage{margin-top:10px}
-body.inpits #view,body.inpits #resetCar,body.inpits #pause,body.inpits footer{display:none}
-body.inpits main{width:min(100%,1600px,calc((100dvh - 101px)*1.77778))}
-body.inpits center{margin-top:9px}
-@media(max-height:500px){main,body.inpits main{width:min(100%,177.77dvh)}body.inpits header{display:none}footer{opacity:.85;justify-content:space-between}footer button{width:17%}header{right:20%;z-index:4}}
-@media(max-width:620px) and (min-aspect-ratio:1/2){#garage #grid b{display:none}#garage #grid small{display:block}}
-@media(orientation:portrait) and (max-width:820px){body.inpits main{width:100%}body.inpits section{overflow:visible;min-height:123vw}#garage{display:block}#garage .maincar{height:56.25cqw;padding:2.4cqw 3.2cqw}#carName{font-size:4.55cqw}#carSpec,#driver small,#garage .eyebrow{font-size:2cqw}#driver strong{font-size:2.65cqw}#orbit{font-size:1.72cqw}#garage #garageActions button,#garage #seats button{font-size:2.5cqw;padding:1.47cqw}#grid{grid-template-columns:1fr 1fr;grid-template-rows:auto repeat(4,10.4cqw) auto;gap:1cqw}#grid h2,#sources{grid-column:1/3}#grid h2{font-size:3.6cqw}#grid h2 span,#grid .type,#sources{font-size:2.23cqw}#grid strong{font-size:3.2cqw}#grid b{display:none}#grid button:before{height:6cqw;width:1cqw}#grid button{padding-left:2cqw;gap:2cqw}#garage button{border-radius:1cqw}body.inpits section:after{height:56.25cqw}}
-
-
-@media(orientation:portrait) and (max-width:820px){#carName{font-size:4.45cqw!important}#garage .maincar{background:linear-gradient(0deg,#071322 0%,#071322dd 17%,transparent 33%,transparent 69%,#091423cb)}}
-
-@media(orientation:portrait) and (max-width:820px){
- #garage #orbit{font-size:0}#garage #driverRow{padding-top:0;border:none}#garage .maincar{height:60cqw}
- body.inpits section{min-height:128vw}
-}
-@media(max-height:500px){#garage #grid{gap:.18cqw}body.inpits #garage{padding-bottom:0}}
+@media(max-height:500px){main{width:min(100%,177.77dvh)}footer{opacity:.85;justify-content:space-between}footer button{width:17%}header{right:20%;z-index:4}}
 </style>
-<style>
+<style>/* The showroom fills the window. In-race canvas sizing stays with the HUD. */
+body.inpits{display:block;background:#0a0e14;overflow:hidden}
+body.inpits :is(header,footer,center),body.inpits section:after,body.inpits canvas+canvas{display:none}
+body.inpits main,body.inpits section{width:100%;height:100dvh;border-radius:0}
+body.inpits section>canvas:first-of-type{position:absolute;left:var(--studio-left);top:var(--studio-top);width:var(--studio-width);height:var(--studio-height);object-fit:cover}
+#garage{
+ --gold:#ffce35;--ink:#0b1017;--dim:#a9b3c4;--line:#ffffff1f;--panel:#101620;
+ position:absolute;inset:0;z-index:3;display:grid;text-align:left;
+ color:#f7f8fa;font:600 clamp(13px,1.02vw,21px)/1.25 Arial,"Microsoft JhengHei",sans-serif
+}
+#garage *{min-width:0}
+#garage button{position:relative;margin:0;padding:0;display:flex;align-items:center;justify-content:center;
+ font:inherit;color:inherit;line-height:1.18;border-radius:5px;background:none;border:1px solid transparent;
+ white-space:nowrap;transition:background .14s,border-color .14s,color .14s;touch-action:manipulation}
+#garage button:not(:disabled):hover{background-color:#ffffff10;border-color:#ffffff48}
+#garage :focus-visible{outline:3px solid #7dd9ff;outline-offset:1px}
+#garage button:active{filter:brightness(.83)}
+#garage svg{display:block;flex:none;width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+#garage h2{font-size:1.14em;line-height:1.3;margin:0;letter-spacing:.04em}
+#garage .mast,#garage .tools,#garage .wordmark{display:flex;align-items:center}
+#garage .mast{grid-area:mast;justify-content:space-between;background:#090d13;border-bottom:1px solid var(--line);padding:0 var(--edge);z-index:1}
+#garage .wordmark{font:italic 900 clamp(21px,1.92vw,45px)/1 Arial;letter-spacing:-.05em;white-space:nowrap}
+#garage .wordmark svg{width:1.57em;height:.9em;stroke:none;color:var(--gold);margin-right:.32em}
+#garage .wordmark b{font-weight:900}
+#garage .wordmark em{color:var(--gold)}
+#garage .wordmark span{font:italic 700 .6em Arial;letter-spacing:.08em;color:#b5bdc9;border-left:1px solid #ffffff42;margin-left:1em;padding-left:1em}
+#garage .tools{gap:.42em}
+#garage .tools button,#garage #dismissPit{height:2.85em;min-width:2.85em;color:#d9dfeb}
+#garage .tools svg,#garage #dismissPit svg{width:1.52em;height:1.52em}
+#garage .tools button[aria-pressed=false]{color:#9ba4b5}
+#garage .tools button[aria-pressed=true] .off,#garage .tools button[aria-pressed=false] .on{display:none}
+#garage #guideOpen{gap:.6em;padding:0 .82em;margin-left:.98em}
+#garage #guideOpen:before{content:"";position:absolute;height:53%;width:1px;left:-.78em;background:#ffffff38}
+
+
+/* Brand tabs stay in view in both the browser and the enlarged showroom. */
+#garage{
+ --gold:#ffde32;--mint:#71fce1;--edge:clamp(16px,2.4vw,64px);
+ --bar:clamp(48px,7.35dvh,94px);--brands:clamp(39px,5.45dvh,70px);--bottom:clamp(84px,13.8dvh,174px);
+ grid-template-areas:"mast mast" "tabs tabs" "car collection" "setup setup";
+ grid-template-columns:minmax(0,1fr) 45%;grid-template-rows:var(--bar) var(--brands) minmax(0,1fr) var(--bottom);
+ font-size:clamp(12px,1vw,23px)
+}
+#garage.enlarged .maincar{grid-column:1/-1;grid-row:3/-1}
+#garage.enlarged #collection,#garage.enlarged .setup{display:none}
+#garage .mast{background:#080f16;border:none}
+#garage .lineup{grid-area:tabs;display:flex;align-items:stretch;background:#f6f9fb;position:relative;z-index:1;box-shadow:0 2px 12px #06121d33;color:#0c151e}
+#garage .lineup button{border:0;border-radius:0}
+#garage .lineup>button{width:4vw;min-width:38px}
+#garage .lineup>button svg{stroke-width:2.8}
+#garage .lineup button:hover{background:#c3f7e9}
+#garage #grid{display:flex;flex:1;overflow:auto hidden;touch-action:pan-x;scrollbar-width:none;overscroll-behavior:contain}
+#grid::-webkit-scrollbar{display:none}
+#garage #grid button{flex:1 0 auto;min-width:8.1%;padding:0 .78em;gap:.45em;text-transform:uppercase;touch-action:pan-x;border-left:1px solid #101b241a}
+#garage #grid button:last-child{border-right:1px solid #101b241a}
+#garage #grid strong{font:900 1.02em/1 Arial;letter-spacing:-.025em}
+#garage #grid sup{font:700 .79em/1 Arial;color:#526774}
+#garage #grid button[aria-pressed=true]{background:#0e1c25;box-shadow:inset 0 -4px var(--gold);color:white}
+#garage #grid [aria-pressed=true] sup{color:var(--gold)}
+#garage #grid button:focus-visible{outline:3px solid #10b4a0;outline-offset:-4px}
+
+/* The orbit target and WebGL canvas use this same rectangle. */
+#garage .maincar{grid-area:car;position:relative;isolation:isolate;overflow:hidden;container-type:size;
+ background:linear-gradient(0deg,#070f17 0%,#07111ad1 9%,#060e172b 26%,transparent 40%,transparent 63%,#050b1466 78%,#06101aee),
+ linear-gradient(103deg,#04091761,transparent 48%,transparent 88%,#0714192e)}
+#orbit{position:absolute;inset:0;cursor:grab;touch-action:none}
+#orbit:active{cursor:grabbing}
+#garage .modelInfo{position:absolute;top:6.4cqh;left:var(--edge);right:var(--edge);pointer-events:none;text-shadow:0 2px 10px #020712aa}
+.seriesName{display:flex;gap:.8em;align-items:center;text-transform:uppercase;font:900 min(2.28cqw,3.35cqh)/1 Arial;letter-spacing:.095em}
+.seriesName b{background:var(--mint);color:#071918;transform:skew(-9deg);padding:.2em .5em;font:italic 900 .89em/1 Arial;text-shadow:none;letter-spacing:-.022em;border-radius:2px}
+#carName{font:italic 900 min(7.45cqw,9.2cqh,calc(117cqw / var(--letters)))/1.04 Arial;letter-spacing:-.048em;white-space:nowrap;padding-right:.1em;margin-top:.16em;text-transform:uppercase}
+#carSpec{display:flex;align-items:center;gap:0;color:#e6edf0;margin-top:.89em;font-size:clamp(10px,min(1.9cqw,2.55cqh),25px);line-height:1;white-space:nowrap}
+#carSpec span+span{padding-left:.87em;margin-left:.87em;border-left:1px solid #ffffff68}
+#garage .inspect{position:absolute;top:5.7cqh;right:var(--edge);display:flex;gap:.45em;align-items:center}
+#garage .inspect button,#garage #orbitReset{background:#07111dbd;gap:.45em;border-radius:4px;color:white;border:1px solid #ffffff4a;height:2.68em;min-width:2.68em;text-shadow:0 1px 3px #000;font-size:.91em}
+#garage .inspect button:hover,#garage #orbitReset:hover{background:#192d3a}
+#garage #expandCar{padding:0 .82em}
+#expandCar[aria-pressed=true] .grow,#expandCar[aria-pressed=false] .shrink{display:none}
+#garage #saveEntry[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+#garage #saveEntry[aria-pressed=true] svg,#garage #favourites[aria-pressed=true] svg{fill:currentColor}
+#garage #orbitReset{position:absolute;bottom:16.6cqh;left:50%;transform:translateX(-50%);font-size:.86em;padding:0 1.12em;border-radius:20em;height:2.45em}
+#garage #orbitReset svg{width:2.1em;height:1.5em}
+#driverRow,#driver,#paints,#seats{display:flex;align-items:center}
+#driverRow{position:absolute;left:var(--edge);right:var(--edge);bottom:0;height:14.2cqh;gap:.6em;justify-content:space-between;border-top:1px solid #ffffff42;font-size:min(1.84cqw,2.45cqh,1.13em)}
+#driver{gap:1.05em;white-space:nowrap}
+#driver b{background:var(--gold);color:#0b1017;font:italic 900 1.62em/1.7 Arial;letter-spacing:-.04em;min-width:2.25em;padding:0 .36em;text-align:center;transform:skew(-8deg);border-radius:3px}
+#driver strong{display:block;font-size:1.5em;letter-spacing:-.027em;line-height:1.05}
+#driver span{display:block;margin-top:.32em;color:#d1dbe2;font-weight:500}
+#paints>span{display:none}
+#seats{gap:.56em}
+#garage #seats button{background:#101a24ee;border:1px solid #ffffff40;font:italic 900 1.08em Arial;padding:0 .58em .13em;min-width:3em;height:2.55em;overflow:hidden}
+#garage #seats button:after{content:'';position:absolute;bottom:0;left:0;right:0;height:.27em;background:linear-gradient(115deg,var(--paint) 60%,var(--accent) 61%)}
+#garage #seats [aria-pressed=true]{background:#fff;color:#101520;border-color:white}
+#garage #seats button:hover{border-color:white}
+
+/* All entries use photographs of the corresponding in-game livery. */
+#collection{grid-area:collection;display:grid;grid-template-rows:11.5% minmax(0,1fr);padding:0 2vw clamp(12px,3.15dvh,48px);
+ background:linear-gradient(143deg,#005a5717 26%,#002d36ac),repeating-linear-gradient(119deg,#e5ffff08 0 1px,transparent 1px 12px),
+ radial-gradient(ellipse at 88% 25%,#288975,transparent 80%),linear-gradient(165deg,#194d50,#0a313d 74%,#132335);
+ border-left:1px solid #9af4e854;isolation:isolate;position:relative;overflow:hidden}
+#collection:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(118deg,transparent 38%,#6dffdc0c 38%,#7affb900 65%,#071a350f 65%)}
+#garage .collectionHead{display:flex;align-items:center;gap:.72em}
+#garage .collectionHead h2{font-size:1.39em;letter-spacing:.05em;display:flex;align-items:center;gap:.57em}
+#garage .collectionHead h2:before{content:'';width:.28em;height:.93em;background:var(--gold);transform:skew(-15deg)}
+#carCount{font-size:.94em;color:#d1f7f0;font-variant-numeric:tabular-nums}
+#garage .collectionHead button{background:#081e28a1;border-color:#bdebe84a;height:2.3em;min-width:2.38em}
+#garage .collectionHead button:hover{background:#08232c}
+#garage .collectionHead button:disabled{opacity:.44;cursor:default}
+#garage #favourites{margin-left:auto;margin-right:.35em;gap:.4em;padding:0 .72em}
+#garage #favourites svg{width:1.14em}
+#garage #favourites[aria-pressed=true]{background:var(--gold);color:#132129;border-color:var(--gold)}
+#pageCount{font:900 1em Arial;font-variant-numeric:tabular-nums;white-space:pre;letter-spacing:.06em}
+#emptyCars{align-self:center;text-align:center;line-height:1.5}
+#garage #showAll{background:white;color:#0e2026;margin:auto;padding:.6em 1.2em}
+#entryCards{--cols:3;--rows:3;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:clamp(9px,min(1.03vw,1.7dvh),22px);min-height:0;touch-action:pan-y}
+#garage #entryCards .entry{display:grid;grid-template-columns:100%;grid-template-rows:max(15px,21%) minmax(0,1fr) max(18px,19%);container-type:size;min-height:0;
+ background:radial-gradient(ellipse at 46% 32%,white 25%,#ebeff2 94%);color:#0b1824;box-shadow:0 4px 10px #0002;
+ border:none;border-radius:clamp(4px,.42vw,10px);overflow:hidden;cursor:pointer;touch-action:pan-y;
+ transition:box-shadow .16s,transform .16s}
+#garage .entry:before{position:absolute;inset:0;content:"";background:linear-gradient(119deg,transparent 57%,#b8cbdb26 57%,transparent 72%,#ffffff52 72%,transparent);pointer-events:none}
+#garage .entry strong{position:relative;align-self:center;font:900 max(10px,min(8cqw,11cqh))/1.08 Arial;letter-spacing:-.032em;text-transform:uppercase;white-space:nowrap;padding-top:2cqh}
+#garage .entry img{height:100%;width:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 3cqh 2.3cqh #020a1154);scale:1.11;translate:2% 7%;transition:scale .2s}
+#garage .entry span{display:flex;height:100%;align-items:stretch;background:var(--band);color:white;position:relative;overflow:hidden}
+#garage .entry i,#garage .entry b{display:flex;align-items:center;justify-content:center}
+#garage .entry i{font:700 max(10.5px,min(7cqw,9.5cqh))/1 Arial;flex:1;letter-spacing:-.015em}
+#garage .entry b{background:#0a1118;min-width:32%;font:italic 900 max(11px,min(7.58cqw,10.4cqh))/1 Arial;letter-spacing:-.02em;padding:0 .35em 0 .65em;clip-path:polygon(14% 0,100% 0,100% 100%,0 100%)}
+#garage #entryCards .entry[aria-pressed=true]{transform:scale(1.021);z-index:1;box-shadow:0 0 0 2px #0b1017,0 0 0 5px var(--gold),0 7px 18px #01131687}
+#garage .entry[aria-pressed=true] b{color:var(--gold)}
+#garage .entry.saved:after{content:"♥";font:900 max(14px,min(10cqw,13cqh))/1 Arial;position:absolute;top:24%;left:4%;color:#d32054;filter:drop-shadow(0 1px 1px white)}
+#garage #entryCards .entry:focus-visible{outline:3px solid white;outline-offset:5px}
+@media(hover:hover){
+ #garage #entryCards .entry:not([aria-pressed=true]):hover{transform:translateY(-2px);box-shadow:0 0 0 3px #9dfde7,0 6px 18px #020f14b0}
+ #garage .entry:hover img{scale:1.18}
+}
+
+/* The whole race setup remains available, with a single start action. */
+#garage .setup{grid-area:setup;background:linear-gradient(107deg,#111d29 0%,#0c1620 64%,#080f17);border-top:1px solid #7497a744;
+ display:grid;align-items:center;grid-template-columns:1fr 1.48fr 1.36fr .92fr;gap:2vw;padding:0 var(--edge)}
+#garage .circuit,#garage .location,#garage .modeTitle,#garage .pb{display:flex;align-items:center}
+#garage .circuit{position:relative;align-self:stretch;gap:1.3vw;white-space:nowrap;isolation:isolate}
+#garage .circuit:before{content:'';position:absolute;inset:0 calc(-1 * var(--edge));z-index:-1;mask-image:linear-gradient(90deg,black,transparent);background-size:22px 22px;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px)}
+#garage .kicker{font:900 .74em Arial;letter-spacing:.15em;color:var(--mint);margin-bottom:.4em}
+#garage .circuit h2{font-size:1.43em;font-weight:900;letter-spacing:.025em}
+#garage .location{gap:.5em;margin-top:.38em;color:#c8d0dd;font-size:.9em}
+#garage .location svg{width:1em;height:1em}
+#garage .location i{width:3px;height:3px;background:#a7afbf;border-radius:50%;margin:0 .15em}
+#garage #guiaMap{height:62%;width:45%;order:-1;stroke:var(--mint);stroke-width:5.6;filter:drop-shadow(0 0 5px #3fffc52e)}
+#garage #guiaMap circle{fill:white;stroke:#0b3136;stroke-width:2.5}
+#garage .modeBlock{display:flex;flex-direction:column;gap:.65dvh;min-height:0;height:75%}
+#garage .modeTitle{justify-content:space-between;line-height:1}
+#garage .modeTitle h2{font-size:.93em}
+#garage .pb{font-size:.83em;gap:.48em;color:var(--dim);white-space:nowrap}
+#garage .pb svg{width:1.17em;height:1.17em}
+#garage #homeBest{font-variant-numeric:tabular-nums;color:#d6dde8}
+#format{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.47em;min-height:0}
+#garage #format button{display:grid;grid-template-columns:auto auto;justify-content:center;align-content:center;gap:.36em .46em;padding:0;background:#1d2b38;border-color:#ffffff24}
+#garage #format svg{width:1.26em;height:1.26em;color:#c3cede}
+#garage #format strong{font-size:1.06em;letter-spacing:.06em}
+#garage #format span{grid-column:1/3;margin:auto;font-size:.87em;color:#bec8d7;font-weight:500}
+#garage #format button[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(115deg,#ffde321c,#ffde320e);color:var(--gold)}
+#garage #format [aria-pressed=true] :is(svg,span){color:var(--gold)}
+#garage #format button:hover,#garage #garageActions button:hover{border-color:#fff}
+#garageActions{display:grid;grid-template-columns:.91fr 1fr 1.14fr;gap:.48em;height:56%}
+#garage #garageActions button{border-color:#ffffff24;background:#ffffff08;gap:.48em;font-size:.96em}
+#garage #garageActions svg{width:1.4em;height:1.4em}
+#pitWeather[aria-pressed=false] .rain,#pitWeather[aria-pressed=true] .sun{display:none}
+#garage #pitWeather[aria-pressed=true]{color:#94d7ff}
+#garage #aids i{display:block;width:1.98em;height:1.08em;border-radius:2em;background:#4a5360;position:relative}
+#garage #aids i:before{content:'';position:absolute;left:.16em;top:.16em;width:.76em;height:.76em;background:white;border-radius:50%}
+#garage #aids[aria-pressed=true] i{background:var(--mint)}
+#garage #aids[aria-pressed=true] i:before{left:1.06em;background:#15181c}
+#garage #launch{overflow:hidden;height:56%;font-size:1.38em;gap:1em;letter-spacing:.06em;font-weight:900;background:var(--gold);color:#090e14}
+#garage #launch:after{content:'';position:absolute;right:-4%;width:36%;height:100%;background:repeating-conic-gradient(#2d2100 0 25%,transparent 0 50%) 0/1.3em 1.3em;transform:skewX(-17deg);opacity:.16;mask-image:linear-gradient(90deg,transparent,black)}
+#garage #launch:hover{background:#ffec73}
+#garage #launch:hover svg{transform:translateX(.22em)}
+/* Garage sheets */
+#garage dialog{width:min(92vw,530px);max-height:86dvh;color:inherit;font:500 15px/1.6 Arial,"Microsoft JhengHei",sans-serif;overflow:auto;padding:0;background:#141c28;border:1px solid #465366;border-radius:10px;box-shadow:0 20px 80px #0008}
+#garage dialog,#garage dialog *{touch-action:pan-y}
+#garage dialog::backdrop{background:#01050bc4;backdrop-filter:blur(5px)}
+#garage .dialogHead{position:sticky;top:0;z-index:2;padding:10px 14px 10px 24px;display:flex;align-items:center;justify-content:space-between;background:#151e2b;border-bottom:1px solid var(--line)}
+#garage #pitTitle{font-size:1.3em}
+#pitGuide,#pitAbout,#chooseView{padding:6px 24px 24px}
+#garage dialog h3,#garage dialog summary{margin:.9em 0 .35em;font-size:1.04em;color:var(--gold);font-weight:bold}
+#garage dialog p,#garage dialog dl{font:inherit;color:#d5dce5;margin:.4em 0}
+#garage dialog dl,#chooseView{display:grid;grid-template-columns:auto 1fr;gap:.4em 1em}
+#garage dialog dd{margin:0}
+#garage dialog dt{font-weight:bold;color:white}
+#garage dialog a{color:#aad9ff}
+#garage #gtCredits{font-size:.93em;overflow-wrap:anywhere}
+#gtCredits summary{cursor:pointer}
+#garage #chooseView{grid-template-columns:1fr 1fr;padding-top:22px;gap:10px}
+#garage #chooseView button{height:54px;background:#202d40;border-color:var(--line);font-weight:bold}
+#garage #chooseView button[aria-pressed=true]{background:#ffce3522;border-color:var(--gold);color:var(--gold)}
+#garage #chooseView button:hover{border-color:white}
+@media(prefers-reduced-motion:reduce){#garage button,#garage button *{transition:none!important}}
+
+
+@media(max-width:1140px),(max-height:650px){
+ #garage{--edge:2vw;--bar:clamp(38px,7.9dvh,60px);--brands:clamp(35px,6.4dvh,46px);--bottom:clamp(65px,13.8dvh,106px);font-size:clamp(11px,1.17vw,14px)}
+ #garage .wordmark{font-size:clamp(17px,2.35vw,24px)}
+ #garage #grid sup{display:none}
+ #garage .setup{gap:1.35vw;grid-template-columns:.91fr 1.6fr 1.47fr .86fr}
+ #garage #format{gap:.37em}
+ #garage #format button{gap:.23em .35em}
+ #garage #garageActions{gap:.34em}
+ #garage #garageActions button{gap:.36em;font-size:.89em}
+ #garage #launch{font-size:1.2em;gap:.6em}
+ #garage .circuit h2{font-size:1.24em}
+ #garage .kicker{font-size:.68em}
+ #garage .location{font-size:.82em}
+ #garage #seats{gap:.36em}
+ #garage .inspect button{font-size:.89em}
+ #garage .modelInfo{top:5cqh}
+ #garage #favourites{margin-right:0}
+ #garage .collectionHead{gap:.5em}
+ #garage .collectionHead h2{font-size:1.27em}
+}
+@media(max-width:960px) and (orientation:landscape),(max-height:600px){
+ #garage{--bar:clamp(34px,8.6dvh,46px);--brands:clamp(31px,7.5dvh,42px);--bottom:clamp(52px,14dvh,80px);--edge:1.8vw}
+ #garage .tools button{height:2.7em}
+ #garage .tools{gap:.22em}
+ #garage #grid button{padding:0 .8em}
+ #garage #grid strong{font-size:.96em}
+ #garage .lineup>button{min-width:30px}
+ #garage .setup{grid-template-columns:1.34fr 1.3fr .7fr;gap:1.2vw}
+ #garage .circuit,#garage .modeTitle{display:none}
+ #garage #garageActions,#garage #launch,#garage .modeBlock{height:74%}
+ #garage #format button{gap:.14em .32em}
+ #garage #garageActions button{font-size:1em}
+ #garage #expandCar{padding:0}
+ #expandCar span{display:none}
+ #garage .inspect{top:3.5cqh}
+ #garage .inspect button{height:2.7em;min-width:2.7em}
+ #garage .seriesName{font-size:clamp(9px,2.5cqw,13px)}
+ #garage .modelInfo{top:4.5cqh}
+ #carName{font-size:min(7.3cqw,8.5cqh,calc(116cqw / var(--letters)));margin-top:.2em}
+ #carSpec{margin-top:.55em}
+ #driverRow{height:16.5cqh;font-size:clamp(9.5px,2.1cqw,12px)}
+ #driver{gap:.75em}
+ #driver strong{font-size:1.3em}
+ #driver span{margin-top:.14em}
+ #driver b{font-size:1.36em}
+ #garage #seats button{padding:0 .36em .15em;min-width:2.6em}
+ #garage #orbitReset{left:var(--edge);bottom:19cqh;transform:none;height:2.34em;padding:0 .54em}
+ #entryCards{--rows:2;gap:8px}
+ #collection{grid-template-rows:clamp(36px,15%,56px) minmax(0,1fr);padding:0 1.65vw 2.9dvh}
+ #garage .collectionHead h2{font-size:1.2em}
+ #garage .collectionHead button{min-width:32px;height:30px}
+ #garage .inspect button{height:32px;min-width:32px}
+ #garage #entryCards .entry[aria-pressed=true]{box-shadow:0 0 0 1.5px #0b1017,0 0 0 4px var(--gold),0 6px 12px #01131687}
+}
+@media(orientation:landscape) and (max-width:775px),(orientation:landscape) and (max-height:348px){
+ #garage{font-size:11px;--bar:33px;--brands:31px;--edge:1.6vw}
+ #garage .wordmark{font-size:16px}
+ #garage #grid button{padding:0 .73em}
+ #garage #grid strong{font-size:.9em}
+ #garage .collectionHead{gap:.43em}
+ #garage #favourites{min-width:2.38em;padding:0}
+ #garage #favourites span,#carCount{display:none}
+ #garage #orbitReset{bottom:19cqh;padding:0 .4em}
+ #garage #driverRow{height:18cqh}
+ #driver{font-size:10px}
+ #garage #format span{display:none}
+ #garage #garageActions button{font-size:.91em;gap:.26em}
+ #garage #launch{font-size:1.13em;gap:.4em}
+ #entryCards{--cols:2;gap:7px}
+ #garage .inspect{top:2.4cqh}
+ #garage .inspect button{height:2.5em;min-width:2.5em}
+ #carSpec{font-size:10px}
+ #carSpec span+span{margin-left:.6em;padding-left:.6em}
+ #garage .seriesName{font-size:9px}
+}
+@media(orientation:landscape) and (max-width:635px){
+ #garage #garageActions button{flex-direction:column;gap:.24em}
+ #garage .setup{grid-template-columns:1.2fr 1.04fr .62fr}
+ #garage #format svg{display:none}
+ #garage #format button{display:flex}
+}
+@media(orientation:portrait),(max-width:540px){
+ #garage{--bar:clamp(42px,6.1dvh,74px);--brands:clamp(34px,4.7dvh,56px);--edge:4vw;--bottom:clamp(110px,16dvh,190px);
+  grid-template-areas:"mast" "tabs" "car" "collection" "setup";grid-template-columns:100%;
+  grid-template-rows:var(--bar) var(--brands) minmax(0,1.01fr) minmax(0,1fr) var(--bottom);font-size:clamp(11px,3.05vw,18px)}
+ #garage .wordmark{font-size:clamp(15px,4.54vw,29px)}
+ #garage .wordmark span{font-size:.64em;margin-left:.62em;padding-left:.62em}
+ #garage .tools{gap:0;margin-right:-.45em}
+ #garage .tools button{min-width:clamp(33px,9.2vw,48px);height:36px}
+ #garage #guideOpen{padding:0;margin:0}
+ #garage #guideOpen:before,#garage #guideOpen span{display:none}
+ #garage .lineup>button{min-width:32px}
+ #garage #grid button{padding:0 1.15em}
+ #garage #grid strong{font-size:.97em}
+ #garage .seriesName{font-size:clamp(10px,2.6vw,19px)}
+ #garage .inspect{top:4.2cqh}
+ #garage .inspect button{font-size:1em;min-width:36px;height:36px}
+ #garage #expandCar{padding:0}
+ #expandCar span{display:none}
+ #carName{font-size:min(7.5cqw,8.8cqh,calc(116cqw / var(--letters)));margin-top:.22em}
+ #carSpec{margin-top:.55em;font-size:clamp(10px,2.65cqw,16px)}
+ #carSpec span+span{margin-left:.66em;padding-left:.66em}
+ #driverRow{height:18cqh;font-size:clamp(10px,2.55cqw,17px)}
+ #driver{gap:.73em}
+ #driver strong{font-size:1.29em}
+ #driver span{margin-top:.24em}
+ #driver b{font-size:1.32em}
+ #garage #seats button{min-width:2.74em;height:3.1em;padding:0 .34em .13em}
+ #garage #orbitReset{left:var(--edge);bottom:20.6cqh;transform:none;padding:0 .48em;height:2.55em}
+ #garage #orbitReset span{display:inline}
+ #collection{grid-template-rows:clamp(42px,16%,67px) minmax(0,1fr);border-left:none;border-top:1px solid #b6fdee4d;padding:0 3.5vw 1.9dvh}
+ #entryCards{--cols:3;--rows:2;gap:2.1vw}
+ #garage #entryCards .entry[aria-pressed=true]{box-shadow:0 0 0 1.5px #0b1017,0 0 0 4px var(--gold),0 6px 12px #01131687}
+ #garage .collectionHead h2{font-size:1.28em}
+ #garage .collectionHead button{height:clamp(34px,4.1dvh,46px);min-width:clamp(37px,9vw,56px)}
+ #garage .setup{grid-template-areas:"modes launch" "actions launch";grid-template-columns:1fr 27%;grid-template-rows:1.15fr 1fr;
+  padding:max(1.1dvh,7px) 3.5vw max(1.1dvh,env(safe-area-inset-bottom));gap:1dvh 2vw}
+ #garage .circuit,#garage .modeTitle{display:none}
+ #garage .modeBlock{grid-area:modes;height:100%}
+ #garage #format{gap:1.2vw}
+ #garage #format button{gap:.28em .35em}
+ #garage #format svg{width:1.12em;height:1.12em}
+ #garage #format strong{font-size:1.03em}
+ #garage #format span{font-size:.85em}
+ #garage #garageActions{grid-area:actions;height:100%;gap:1.2vw}
+ #garage #garageActions button{font-size:.91em;gap:.32em}
+ #garage #launch{grid-area:launch;height:100%;flex-direction:column;font-size:1.24em;gap:.54em}
+ #garage #launch:after{width:65%;height:60%;right:-6%;bottom:0}
+ #garage dialog{font-size:14px}
+ #pitGuide,#pitAbout,#chooseView{padding:2px 16px 18px}
+}
+@media(orientation:portrait) and (max-width:365px){
+ #garage .wordmark span,#carCount{display:none}
+ #garage #garageActions button{font-size:.87em;gap:.2em}
+ #garage #format span{font-size:.82em}
+ #garage #launch{font-size:1.14em}
+ #entryCards{--cols:2}
+}
+@media(orientation:portrait) and (max-height:715px){
+ #garage{--bar:39px;--brands:33px;--bottom:101px}
+ #garage .modelInfo{top:4cqh}
+ #garage .inspect button{min-width:2.54em;height:2.54em}
+ #garage .seriesName{font-size:9px}
+ #garage #seats button{height:2.85em}
+ #garage #orbitReset{bottom:19cqh;height:2.33em}
+ #collection{grid-template-rows:36px minmax(0,1fr)}
+ #garage .collectionHead button{height:29px}
+}
+@media(max-width:855px){
+ #garage #grid{--per:5;scroll-snap-type:x mandatory}
+ #garage #grid button{flex:0 0 calc(100% / var(--per));padding:0;scroll-snap-align:start}
+ #garage #grid strong{font-size:clamp(10px,1.64vw,13px)}
+}
+@media(max-width:670px){
+ #garage #grid{--per:4}
+}
+@media(max-width:540px){
+ #garage #grid{--per:3}
+ #garage #grid strong{font-size:clamp(10px,2.65vw,13px)}
+ #garage .inspect{top:2.4cqh}
+}
+@media(max-width:365px){
+ #garage #grid{--per:2}
+ #garage #grid strong{font-size:11px}
+ #garage #favourites{min-width:34px;padding:0}
+ #garage #favourites span{display:none}
+}
+@media (max-width:365px),(orientation:landscape) and (max-width:775px){
+ #driverRow:has(#paints:not([hidden])) #driver b{display:none}
+ #garage #seats button{min-width:2.8em;padding:0 .3em .15em}
+ #garage #driverRow{font-size:10px}
+}
+#garage:not(.enlarged) .inspect{top:2.65cqh}
+#garage:not(.enlarged) #carName{font-size:min(7.45cqw,8.7cqh,calc(103cqw / var(--letters)))}
+#garage.enlarged .inspect{top:5cqh}
+#garage.enlarged .modelInfo{top:4cqh}
+#garage.enlarged #carName{font-size:min(7.5cqw,7.18cqh,calc(116cqw / var(--letters)))}
+#garage.enlarged #carSpec{margin-top:.65em}
+#garage.enlarged #orbitReset{font-size:1em;bottom:16cqh;left:50%;transform:translateX(-50%);height:2.8em;padding:0 1em}
+#garage.enlarged #orbitReset span{display:inline}
+#garage.enlarged #driverRow{height:13cqh}
+#garage.enlarged #expandCar{padding:0 .62em}
+#garage.enlarged #expandCar span{display:inline}
+@media(orientation:portrait),(max-width:540px){
+ #garage.enlarged .inspect{top:2.1cqh}
+ #garage.enlarged .modelInfo{top:max(7.8cqh,53px)}
+ #garage.enlarged #carName{font-size:min(9cqw,6cqh,calc(120cqw / var(--letters)))}
+ #garage.enlarged #carSpec{font-size:clamp(11px,3.15cqw,18px)}
+ #garage.enlarged .seriesName{font-size:clamp(12px,3.9cqw,20px)}
+ #garage.enlarged #orbitReset{bottom:22cqh}
+ #garage.enlarged #driverRow{height:14.5cqh}
+}
+@media (max-width:710px) and (orientation:landscape){
+ #garage.enlarged .inspect{top:2cqh}
+ #garage.enlarged #orbitReset{left:var(--edge);transform:none;font-size:10px}
+}
+@media(pointer:coarse){
+ #garage .collectionHead button:before,#garage .inspect button:before,#garage #seats button:before,#garage #orbitReset:before{content:"";position:absolute;inset:-4px -2px}
+}
+@media(max-width:960px),(max-height:600px){
+ #garage #seats button{min-width:clamp(34px,4.6vw,48px);height:clamp(30px,4.1dvh,42px)}
+ #garage #orbitReset{font-size:clamp(10px,1.35vw,13px);min-height:26px}
+ #garage .entry i{font-size:max(11px,min(7cqw,9.5cqh))}
+ #garage .entry b{font-size:max(11.5px,min(8cqw,10.4cqh))}
+ #garage .collectionHead button,#garage #favourites{min-width:36px}
+}
+@media(orientation:landscape) and (max-width:775px){
+ #garage #orbitReset{min-height:22px;bottom:18.7cqh}
+ #garage .collectionHead button,#garage #favourites{min-width:32px;height:29px}
+}
+@media(orientation:portrait) and (min-width:366px){
+ #garage #seats button{min-width:clamp(36px,9.8vw,55px)}
+ #garage .collectionHead button{min-width:clamp(40px,10vw,58px)}
+ #carSpec{font-size:clamp(11px,2.8cqw,16px)}
+}
+#garage #entryCards .entry[aria-pressed=true]:focus-visible{outline:2px dashed #ffffff;outline-offset:5px}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes browseEntries{from{opacity:.38;translate:var(--turn,9px) 0}to{opacity:1;translate:0 0}}
+ #entryCards.turning{animation:browseEntries .18s ease-out}
+}
+#garage [hidden]{display:none!important}
+
+</style><style>
 body:not(.inpits){background:#06070a}
 body:not(.inpits) main{position:relative}
 body:not(.inpits) section{border-radius:0}
@@ -82,8 +454,6 @@ body:not(.inpits) :is(header,footer) button:is(.on,:active){background:#d81d32eb
 body:not(.inpits) :is(header,footer) button:is(:hover,:focus-visible){border-color:#ffffffbb}
 body:not(.inpits) :is(#weather,#bgm)[aria-pressed=true]{color:#9ef0dc}
 body:not(.inpits) #view{font-weight:800}
-#garage #sources{max-width:96%;line-height:1.37}
-#seatView{color:#dcefff!important}
 body:not(.touchDriver) :is(footer,.touchGuide),body.touchDriver .keyGuide{display:none!important}
 body:not(.touchDriver):not(.inpits) main{width:min(100vw,177.77777dvh)}
 body:not(.touchDriver):not(.inpits) header{
@@ -136,10 +506,7 @@ body.touchDriver:not(.inpits) header button{padding:1.15vh .93vw;font-size:clamp
  body.touchDriver:not(.inpits) footer button{height:clamp(60px,16vw,93px);width:19.5vw}
  body.touchDriver:not(.inpits) footer #brakePedal{width:22.6vw}
  body.touchDriver:not(.inpits) center{padding:8px 10px;line-height:1.68;font-weight:500}
- body.inpits :is(#garageActions,#seats){gap:.55cqw!important}
- body.inpits #garage #garageActions button{padding:1.65cqw 1.22cqw!important;font-size:2.45cqw!important}
 }
-@media(max-width:640px){body.inpits header{flex-wrap:wrap}}
 @media(max-width:760px) and (orientation:landscape){
  body.touchDriver:not(.inpits) header{gap:2px}
  body.touchDriver:not(.inpits) header button{padding:6px .72vw;font-size:clamp(9px,1.4vw,11px)}
@@ -148,16 +515,93 @@ body.touchDriver:not(.inpits) header button{padding:1.15vh .93vw;font-size:clamp
 
 <main inert><header><span><em>GT3</em> / MACAU</span><small>澳門東望洋 • 6.12 KM</small><button id="view">跟車 C</button><button id="weather" title="B 切換乾地或雨後" aria-pressed="false">乾地 B</button><button id="bgm" title="Guia Rush (M)"></button><button id="sound">音效 關</button><button id="resetCar" title="車輛重置，加 3 秒">重置 R</button><button id="pause">暫停 P</button></header>
 <section><canvas width="1120" height="630"></canvas><div id="garage">
-<div class="maincar">
-<div class="eyebrow">MACAU GT CUP　/　2026</div>
-<div id="carName"></div><div id="carSpec"></div>
-<div id="orbit">↔　拖動查看車身</div>
-<div id="driverRow"><div id="driver"></div><div id="seats"></div></div>
-<div id="garageActions"><button id="format"></button><button id="aids"></button><button id="launch">開始比賽　→</button></div>
+ <div class="mast">
+  <div class="wordmark" aria-label="Macau GT Cup 2026">
+   <svg viewBox="0 0 58 32" aria-hidden="true"><path fill="currentColor" d="M0 31 15 1h7L7 31zm12 0L27 1h9L21 31zm14 0L41 1h16L42 31z"/></svg>
+   <b>MACAU <em>GT CUP</em></b><span>2026</span>
+  </div>
+  <div class="tools">
+   <button id="pitMusic" aria-label="背景音樂"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-2v12M9 9l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/><path class="off" d="M2 2l20 20"/></svg></button>
+   <button id="pitSound" aria-label="引擎音效"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+   <button id="guideOpen" aria-label="操作指南" title="操作指南"><svg viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5q0 5-6-1H8q-6 6-6 1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.9-2h.1"/></svg><span>操作指南</span></button>
+   <button id="aboutOpen" aria-label="賽事資料及署名" title="賽事資料及署名"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></svg></button>
+  </div>
+ </div>
+ <div class="lineup">
+  <button id="prevMake" aria-label="上一個車廠" title="上一個車廠 (←)"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+  <div id="grid" role="group" aria-label="選擇車廠"></div>
+  <button id="nextMake" aria-label="下一個車廠" title="下一個車廠 (→)"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+ </div>
+ <div class="maincar">
+  <div id="orbit" aria-label="左右拖動旋轉車身"></div>
+  <div class="modelInfo">
+   <div class="seriesName"><b>GT3</b><span id="carBrand"></span></div>
+   <div id="carName" role="heading" aria-level="1"></div>
+   <div id="carSpec"></div>
+  </div>
+  <div class="inspect">
+   <button id="saveEntry" aria-label="收藏賽車" aria-pressed="false" title="收藏賽車 (Y)"><svg viewBox="0 0 24 24"><path d="M12 21 3.7 12.7C-2 6.5 6 0 12 6.2 18 0 26 6.5 20.3 12.7Z"/></svg></button>
+   <button id="expandCar" aria-label="放大檢視" aria-pressed="false" title="放大檢視 (X)">
+    <svg viewBox="0 0 24 24"><path class="grow" d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5"/><path class="shrink" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg><span>放大檢視</span>
+   </button>
+  </div>
+  <button id="orbitReset" title="還原車身角度" aria-label="還原車身角度"><svg viewBox="0 0 32 22"><path d="M13 15C6 15 2 13 2 10s6-5 14-5 14 2 14 5c0 2-3 4-8 5M10 11l4 4-4 4"/></svg><span>拖動旋轉</span></button>
+  <div id="driverRow">
+   <div id="driver" aria-live="polite" aria-atomic="true"></div>
+   <div id="paints"><span>車號及塗裝</span><div id="seats" role="group" aria-label="車號及塗裝"></div></div>
+  </div>
+ </div>
+ <div id="collection">
+  <div class="collectionHead">
+   <h2>選擇賽車</h2><span id="carCount"></span>
+   <button id="favourites" aria-pressed="false" aria-label="只顯示收藏" title="只顯示收藏"><svg viewBox="0 0 24 24"><path d="M12 21 3.7 12.7C-2 6.5 6 0 12 6.2 18 0 26 6.5 20.3 12.7Z"/></svg><span>收藏</span></button>
+   <button id="prevPage" aria-label="上一頁" title="上一頁 (Page Up)"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+   <span id="pageCount" aria-live="polite"></span>
+   <button id="nextPage" aria-label="下一頁" title="下一頁 (Page Down)"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+  </div>
+  <div id="entryCards" role="group" aria-label="車手及賽車"></div>
+  <div id="emptyCars" hidden><h2>未有收藏</h2><p>按賽車大圖旁的心形，收藏這架車。</p><button id="showAll">顯示全部賽車</button></div>
+ </div>
+ <div class="setup">
+  <div class="circuit">
+   <div><div class="kicker">GUIA CIRCUIT</div><h2>東望洋賽道</h2><div class="location"><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>澳門<i></i>6.12 km</div></div>
+   <svg id="guiaMap" viewBox="-9 -9 227 125" aria-label="東望洋賽道走線" role="img"><path/><circle r="6"/></svg>
+  </div>
+  <div class="modeBlock">
+   <div class="modeTitle"><h2>賽事模式</h2>
+    <div class="pb" title="目前車號、賽制及輔助設定下的最佳完賽時間"><svg viewBox="0 0 24 24"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2c0 5 2 7 5 7m11-7h4c0 5-2 7-5 7m-5 3v5m-4 1h8"/></svg><span id="bestLabel">個人最佳</span><span id="homeBest"></span></div>
+   </div>
+   <div id="format" role="group" aria-label="賽事模式">
+    <button data-mode="0"><svg viewBox="0 0 24 24"><path d="M2 16a10 10 0 0 1 20 0v2H2zM6 12l-1-1m7-5v2m6-1-6 8"/><circle cx="12" cy="15" r="1"/></svg><strong>快賽</strong><span>1 圈 · 18 車</span></button>
+    <button data-mode="1"><svg viewBox="0 0 24 24"><path d="M4 21V4c5-4 11 4 16 0v10c-5 4-11-4-16 0"/><path stroke="none" fill="currentColor" d="M4 4q2-1.5 5-.6v5q-3-.9-5 .6zm5 4.4 6 1.5v5l-6-1.5zm6-3.5q3 .6 5-.9v5q-2 1.5-5 .9z"/></svg><strong>正賽</strong><span>16 圈 · 18 車</span></button>
+    <button data-mode="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m6 2 2-2m-8 8 3-4"/></svg><strong>計時</strong><span>1 圈 · 單車</span></button>
+   </div>
+  </div>
+  <div id="garageActions">
+   <button id="pitWeather" title="切換乾地或雨後 (B)"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg><svg class="rain" viewBox="0 0 24 24"><path d="M6 15a4 4 0 0 1-1-8 7 7 0 0 1 13 1 4 4 0 0 1 0 8M8 17l-1 3m5-4-1 3m5-1-1 3"/></svg><span></span></button>
+   <button id="seatView" title="選擇起步視角 (C)" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2z"/><circle cx="12" cy="13" r="4"/></svg><span></span></button>
+   <button id="aids" title="切換防鎖死煞車及循跡控制">ABS · TC<i></i></button>
+  </div>
+  <button id="launch"><span>開始比賽</span><svg viewBox="0 0 28 24"><path d="M2 12h23M16 4l9 8-9 8"/></svg></button>
+ </div>
+ <dialog id="pitDialog" aria-labelledby="pitTitle">
+  <div class="dialogHead"><h2 id="pitTitle"></h2><button id="dismissPit" aria-label="關閉" autofocus><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <div id="chooseView" hidden></div>
+  <div id="pitGuide" hidden>
+   <h3>車庫</h3><p>左右拖動大圖可旋轉賽車，按旋轉圖示還原角度。點選車廠、車卡或車號切換塗裝。左右滑動車卡區或用滾輪翻頁。</p>
+   <p>在車卡上用方向鍵選車，Page Up 和 Page Down 翻頁。按 X 放大或收起，Q 和 E 旋轉，Y 收藏。收藏只保存在此裝置。</p>
+   <p>開啟 ABS 及 TC 可減少煞車鎖輪及加速打滑。計時模式只會有你一架車。</p>
+   <h3>觸控駕駛</h3><p>左邊轉向，右邊踩油門或煞車。停定後按住煞車倒車，按油門轉回前進。按暫停可以返回車庫。</p>
+   <h3>鍵盤操作</h3>
+   <dl><dt>← → ／ ↑ ↓</dt><dd>車庫切換車廠／車號</dd><dt>W A S D ／ 方向鍵</dt><dd>油門、轉向、煞車及倒車</dd><dt>C ／ F ／ V</dt><dd>切換視角／駕駛席／追拍</dd><dt>B ／ M</dt><dd>乾濕地／背景音樂</dd><dt>P ／ H</dt><dd>暫停／隱藏介面</dd><dt>R</dt><dd>重置車輛，加罰 3 秒</dd></dl>
+  </div>
+  <div id="pitAbout" hidden>
+   <h3>澳門 GT 盃 2026</h3>
+   <div id="sources"><a href="https://www.macau.grandprix.gov.mo/uploads/attachment/2026-11/2c123cd5b568fdd3696768476cdd8c7d.pdf" target="_blank" rel="noopener">2026 正賽分類表</a>　·　<a href="https://www.fia.com/system/files/documents/2026-11-03_fia_bop_gt3_gtwc_v1.pdf" target="_blank" rel="noopener">FIA BoP V1</a>　·　車身、塗裝及操控為模擬</div>
+   <p id="mapCredits"></p>
+  </div>
+ </dialog>
 </div>
-<div id="grid"><h2>選擇車廠 <span>08 MAKES　/　18 CARS</span></h2>
-<div id="sources"><a href="https://www.macau.grandprix.gov.mo/uploads/attachment/2026-11/2c123cd5b568fdd3696768476cdd8c7d.pdf" target="_blank" rel="noopener">2026 正賽分類表</a>　·　<a href="https://www.fia.com/system/files/documents/2026-11-03_fia_bop_gt3_gtwc_v1.pdf" target="_blank" rel="noopener">FIA BoP V1</a>　·　車身、塗裝及操控為模擬</div>
-</div></div>
 <div id="menu" hidden><div id="tag">MACAU GT CUP   /   2026</div><h1 id="title">澳門 <em>GT</em> 盃</h1><p id="desc">由你控制入彎速度</p><div id="options"></div><button id="go">開始比賽 ↵</button><div id="record"></div><button id="toGarage">返回車庫</button></div></section>
 <footer aria-label="觸控駕駛">
  <button data-k="ArrowLeft" aria-label="左轉"><svg viewBox="0 0 36 32" aria-hidden="true"><path d="M23 4 10 16l13 12"/></svg></button>
@@ -243,7 +687,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <script>
 ;(async()=>{
  const boot=document.getElementById('boot73'),bar=boot.querySelector('progress'),note=boot.querySelector('strong')
- const packs=[{"key":"motorPCM","type":"string","list":[{"file":"assets/audio-0-f4c28df5c14c.json","bytes":1680002,"hash":"f4c28df5c14c28787e1f085d0fc38649ab498df5fe5ddddd07c08ee97cbca078"},{"file":"assets/audio-1-c6715d9a9188.json","bytes":1643438,"hash":"c6715d9a91884f7c25a3efccd91815e6748cf606967514e01871814cb3687ee6"}]},{"key":"sourceMaps","type":"object","list":[{"file":"assets/circuit-0-8556310c6de6.json","bytes":1646514,"hash":"8556310c6de678e72560134cc721ea3fec5113a3c6182925afba943d10686db9"},{"file":"assets/circuit-1-4398f32e4724.json","bytes":1677702,"hash":"4398f32e47249216597777055df6f4b6b3b9977f336cb4259b061be0e270d160"},{"file":"assets/circuit-2-fe6565188f8b.json","bytes":1701627,"hash":"fe6565188f8bd118789bb6d35c7f7abc53e4f0e696e4e9c6c6ab9f222c023a05"},{"file":"assets/circuit-3-cb5209f14d78.json","bytes":1904790,"hash":"cb5209f14d785b0e7905076282abc844764f35a889ba373f6ac442eeab9fa728"},{"file":"assets/circuit-4-aaad61bc6577.json","bytes":986708,"hash":"aaad61bc6577630730f637bfb9e6abd88fa2afe010700cd811600e7284fd61ee"}]},{"key":"movieFiles","type":"object","list":[{"file":"assets/amg-0-50757b998542.json","bytes":1290889,"hash":"50757b998542fd286cd322dec63cfd1a49d3335836355366cfb27e75167cfd9a"}]},{"key":"data","type":"object","list":[{"file":"assets/bodies-0-c7d4928a3705.json","bytes":1745510,"hash":"c7d4928a37054442e89cb2e6ee3f94d5157120126145bee01352972b83e925d9"},{"file":"assets/bodies-1-6f2c48c1227c.json","bytes":1733469,"hash":"6f2c48c1227c55b480820ab3377da9630f95c2a6bc24a8454c7050ffa0207438"},{"file":"assets/bodies-2-6a1626235727.json","bytes":1847498,"hash":"6a16262357275edb3c415ccab6e80e6e6b243e9427c75c12741270c9493bf4ac"},{"file":"assets/bodies-3-da95afbaec19.json","bytes":1600173,"hash":"da95afbaec19370e33fa3c8d1a9de992e0d23feeec7496687f5d94eaf2deae57"},{"file":"assets/bodies-4-5dec32b2e763.json","bytes":1363596,"hash":"5dec32b2e763c681692f27ce3c45d0ab5993d39d494b5526cd2865912a77577e"},{"file":"assets/bodies-5-6266026e693a.json","bytes":1876597,"hash":"6266026e693ab984c649965114d73b0a062a94da6214b9b7c5bf335aa19d5b70"},{"file":"assets/bodies-6-64ee36a3be03.json","bytes":1752863,"hash":"64ee36a3be035e64d1519c6bb398a4ad0d79f742ce5fec64e8be2178fee9330e"}]},{"key":"seatFleet","type":"array","list":[{"file":"assets/driver-0-3c0a6a75adf3.json","bytes":1642939,"hash":"3c0a6a75adf362acef78d983f6421d537049115f8e8fec317e1233b79e20fb95"},{"file":"assets/driver-1-725c06f2bae0.json","bytes":1141113,"hash":"725c06f2bae0ecb159215d0031f7130c53ef17df21e2a0890a6ed5cc3d85dda9"},{"file":"assets/driver-2-3ded32dcd0b3.json","bytes":1113838,"hash":"3ded32dcd0b3491ec7da4361d7b6e36df0359d1b33f438cc0f85e3dc38b88f15"},{"file":"assets/driver-3-4b1393c1b10e.json","bytes":950354,"hash":"4b1393c1b10e730b3528f63bbc9fecc7b67416a658d41d0cc2cc3a92ed9e7aec"},{"file":"assets/driver-4-17e750ee5803.json","bytes":1691760,"hash":"17e750ee58031613a24b38888180fd58c052c92b77d0ab9aa9c7d135eef8035c"},{"file":"assets/driver-5-257a9b10772c.json","bytes":1519518,"hash":"257a9b10772c8a8574207dad253391ecff074dfd02ac97c47c6232601de2a84b"},{"file":"assets/driver-6-381e58926d31.json","bytes":1889583,"hash":"381e58926d317f2b4d1d56639438921ae087f365a274dad94b8b37c68da5817b"},{"file":"assets/driver-7-aefb419da031.json","bytes":1672123,"hash":"aefb419da031463efe945af56741ca2c1c9e3d32639b76fc17b9cb8b457a6bd5"},{"file":"assets/driver-8-4b3dff2bc8ca.json","bytes":486273,"hash":"4b3dff2bc8ca68443b35b85f87276f327ae82f1ee60f3ddb716c80f1e33a7bb4"}]}],data=window.guiaData73={}
+ const packs=[{"key":"motorPCM","type":"string","list":[{"file":"assets/audio-0-eb5fea5d23e8.json","bytes":1680002,"hash":"eb5fea5d23e848f0dc560e737b7248a79faf77f12b601acf439f8b699e950702"},{"file":"assets/audio-1-04cdf8bf6c43.json","bytes":1680002,"hash":"04cdf8bf6c43e9f6b7098732554d302f127eddd615b0415f400b7223e08e721e"},{"file":"assets/audio-2-9fbf0feb7aca.json","bytes":1000994,"hash":"9fbf0feb7acacfef2802379d41826501309534f44c80c6d4509a6348a3833f32"}]},{"key":"sourceMaps","type":"object","list":[{"file":"assets/circuit-0-8556310c6de6.json","bytes":1646514,"hash":"8556310c6de678e72560134cc721ea3fec5113a3c6182925afba943d10686db9"},{"file":"assets/circuit-1-4398f32e4724.json","bytes":1677702,"hash":"4398f32e47249216597777055df6f4b6b3b9977f336cb4259b061be0e270d160"},{"file":"assets/circuit-2-fe6565188f8b.json","bytes":1701627,"hash":"fe6565188f8bd118789bb6d35c7f7abc53e4f0e696e4e9c6c6ab9f222c023a05"},{"file":"assets/circuit-3-cb5209f14d78.json","bytes":1904790,"hash":"cb5209f14d785b0e7905076282abc844764f35a889ba373f6ac442eeab9fa728"},{"file":"assets/circuit-4-aaad61bc6577.json","bytes":986708,"hash":"aaad61bc6577630730f637bfb9e6abd88fa2afe010700cd811600e7284fd61ee"}]},{"key":"movieFiles","type":"object","list":[{"file":"assets/amg-0-50757b998542.json","bytes":1290889,"hash":"50757b998542fd286cd322dec63cfd1a49d3335836355366cfb27e75167cfd9a"}]},{"key":"data","type":"object","list":[{"file":"assets/bodies-0-c7d4928a3705.json","bytes":1745510,"hash":"c7d4928a37054442e89cb2e6ee3f94d5157120126145bee01352972b83e925d9"},{"file":"assets/bodies-1-6f2c48c1227c.json","bytes":1733469,"hash":"6f2c48c1227c55b480820ab3377da9630f95c2a6bc24a8454c7050ffa0207438"},{"file":"assets/bodies-2-6a1626235727.json","bytes":1847498,"hash":"6a16262357275edb3c415ccab6e80e6e6b243e9427c75c12741270c9493bf4ac"},{"file":"assets/bodies-3-da95afbaec19.json","bytes":1600173,"hash":"da95afbaec19370e33fa3c8d1a9de992e0d23feeec7496687f5d94eaf2deae57"},{"file":"assets/bodies-4-5dec32b2e763.json","bytes":1363596,"hash":"5dec32b2e763c681692f27ce3c45d0ab5993d39d494b5526cd2865912a77577e"},{"file":"assets/bodies-5-6266026e693a.json","bytes":1876597,"hash":"6266026e693ab984c649965114d73b0a062a94da6214b9b7c5bf335aa19d5b70"},{"file":"assets/bodies-6-64ee36a3be03.json","bytes":1752863,"hash":"64ee36a3be035e64d1519c6bb398a4ad0d79f742ce5fec64e8be2178fee9330e"}]},{"key":"seatFleet","type":"array","list":[{"file":"assets/driver-0-3c0a6a75adf3.json","bytes":1642939,"hash":"3c0a6a75adf362acef78d983f6421d537049115f8e8fec317e1233b79e20fb95"},{"file":"assets/driver-1-725c06f2bae0.json","bytes":1141113,"hash":"725c06f2bae0ecb159215d0031f7130c53ef17df21e2a0890a6ed5cc3d85dda9"},{"file":"assets/driver-2-3ded32dcd0b3.json","bytes":1113838,"hash":"3ded32dcd0b3491ec7da4361d7b6e36df0359d1b33f438cc0f85e3dc38b88f15"},{"file":"assets/driver-3-4b1393c1b10e.json","bytes":950354,"hash":"4b1393c1b10e730b3528f63bbc9fecc7b67416a658d41d0cc2cc3a92ed9e7aec"},{"file":"assets/driver-4-17e750ee5803.json","bytes":1691760,"hash":"17e750ee58031613a24b38888180fd58c052c92b77d0ab9aa9c7d135eef8035c"},{"file":"assets/driver-5-257a9b10772c.json","bytes":1519518,"hash":"257a9b10772c8a8574207dad253391ecff074dfd02ac97c47c6232601de2a84b"},{"file":"assets/driver-6-381e58926d31.json","bytes":1889583,"hash":"381e58926d317f2b4d1d56639438921ae087f365a274dad94b8b37c68da5817b"},{"file":"assets/driver-7-aefb419da031.json","bytes":1672123,"hash":"aefb419da031463efe945af56741ca2c1c9e3d32639b76fc17b9cb8b457a6bd5"},{"file":"assets/driver-8-4b3dff2bc8ca.json","bytes":486273,"hash":"4b3dff2bc8ca68443b35b85f87276f327ae82f1ee60f3ddb716c80f1e33a7bb4"}]}],data=window.guiaData73={}
  const total=packs.reduce((sum,p)=>sum+p.list.reduce((u,f)=>u+f.bytes,0),0)
  let size=0
  function advance(bytes){
@@ -280,8 +724,8 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   }))
   await new Promise((ok,fail)=>{
     const game=document.createElement('script')
-    game.onload=ok;game.onerror=fail;game.src='assets/guia-8dab8acc4cb4.js'
-    game.integrity='sha256-jauKzEy0ZsZGLtP7xPsgdCKm6Y2AFrTJRCm9BmtCVR4='
+    game.onload=ok;game.onerror=fail;game.src='assets/guia-d70e316c8d57.js'
+    game.integrity='sha256-1w4xbI1XOLikZa53JcqbdsN+CVlxBNRnD89/HCVGbaY='
     document.body.append(game)
   })
   delete window.guiaData73
